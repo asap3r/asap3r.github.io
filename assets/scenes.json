@@ -1,0 +1,53 @@
+{
+ "_comment": "Viewer manifest. Each scene: {id, name, dataset, views, dense:{src, time_s}, ours:{src, time_s, budget}}; src = .glb or .ply relative to site root. The 3D section appears automatically once at least one scene has a src.",
+ "teaser": {
+  "_comment": "Teaser race scenes. Timings come from assets/speed.csv for the scene's backbone; renders are the paper's qualitative figures.",
+  "dense_video": null,
+  "ours_video": null,
+  "scenes": [
+   {
+    "id": "truck",
+    "name": "Truck",
+    "dataset": "Tanks and Temples",
+    "backbone": "DA3",
+    "thumb": "img/thumb/truck.webp",
+    "dense_img": "img/qual/truck_dense.webp",
+    "ours_img": "img/qual/truck_ours5.webp",
+    "ours_imgs": {
+     "Ours 25%": "img/qual/truck_ours25.webp",
+     "Ours 10%": "img/qual/truck_ours10.webp",
+     "Ours 5%": "img/qual/truck_ours5.webp"
+    }
+   },
+   {
+    "id": "room",
+    "name": "Room",
+    "dataset": "Mip-NeRF 360",
+    "backbone": "DA3",
+    "thumb": "img/thumb/room.webp",
+    "dense_img": "img/qual/room_dense.webp",
+    "ours_img": "img/qual/room_ours5.webp",
+    "ours_imgs": {
+     "Ours 25%": "img/qual/room_ours25.webp",
+     "Ours 10%": "img/qual/room_ours10.webp",
+     "Ours 5%": "img/qual/room_ours5.webp"
+    }
+   },
+   {
+    "id": "horsejump",
+    "name": "horsejump-high",
+    "dataset": "DAVIS",
+    "backbone": "VGGT-Omega",
+    "thumb": "img/thumb/horsejump.webp",
+    "dense_img": "img/qual/horsejump_dense.webp",
+    "ours_img": "img/qual/horsejump_ours5.webp",
+    "ours_imgs": {
+     "Ours 25%": "img/qual/horsejump_ours25.webp",
+     "Ours 10%": "img/qual/horsejump_ours10.webp",
+     "Ours 5%": "img/qual/horsejump_ours5.webp"
+    }
+   }
+  ]
+ },
+ "scenes": []
+}
