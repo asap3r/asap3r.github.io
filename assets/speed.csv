@@ -1,0 +1,61 @@
+backbone,method,views,latency_s,latency_source
+DA3,Dense,64,2.0,published (SAF3R)
+DA3,Dense,128,6.1,published (SAF3R)
+DA3,Dense,256,20.5,published (SAF3R)
+DA3,Dense,512,75.1,published (SAF3R)
+DA3,FastVGGT,64,1.3,published (SAF3R)
+DA3,FastVGGT,128,3.2,published (SAF3R)
+DA3,FastVGGT,256,8.2,published (SAF3R)
+DA3,FastVGGT,512,24.3,published (SAF3R)
+DA3,AVGGT,64,1.2,published (SAF3R)
+DA3,AVGGT,128,2.7,published (SAF3R)
+DA3,AVGGT,256,7.1,published (SAF3R)
+DA3,AVGGT,512,20.7,published (SAF3R)
+DA3,SAF3R,64,1.2,published (SAF3R)
+DA3,SAF3R,128,2.7,published (SAF3R)
+DA3,SAF3R,256,6.8,published (SAF3R)
+DA3,SAF3R,512,19.8,published (SAF3R)
+DA3,Ours 25%,64,1.40,measured
+DA3,Ours 25%,128,3.27,measured
+DA3,Ours 25%,256,8.69,measured
+DA3,Ours 25%,512,26.16,measured
+DA3,Ours 10%,64,1.23,measured
+DA3,Ours 10%,128,2.62,measured
+DA3,Ours 10%,256,6.10,measured
+DA3,Ours 10%,512,15.77,measured
+DA3,Ours 5%,64,1.17,measured
+DA3,Ours 5%,128,2.38,measured
+DA3,Ours 5%,256,5.18,measured
+DA3,Ours 5%,512,12.12,measured
+VGGT-Omega,Dense,64,1.94,measured
+VGGT-Omega,Dense,128,6.20,measured
+VGGT-Omega,Dense,256,21.77,measured
+VGGT-Omega,Dense,512,83.22,measured
+VGGT-Omega,FastVGGT,64,1.14,measured
+VGGT-Omega,FastVGGT,128,2.62,measured
+VGGT-Omega,FastVGGT,256,6.71,measured
+VGGT-Omega,FastVGGT,512,19.30,measured
+VGGT-Omega,AVGGT,64,1.04,measured
+VGGT-Omega,AVGGT,128,2.49,measured
+VGGT-Omega,AVGGT,256,6.58,measured
+VGGT-Omega,AVGGT,512,19.95,measured
+VGGT-Omega,SparseVGGT,64,1.31,measured
+VGGT-Omega,SparseVGGT,128,3.34,measured
+VGGT-Omega,SparseVGGT,256,9.70,measured
+VGGT-Omega,SparseVGGT,512,31.33,measured
+VGGT-Omega,SAF3R,64,1.10,measured
+VGGT-Omega,SAF3R,128,2.60,measured
+VGGT-Omega,SAF3R,256,6.83,measured
+VGGT-Omega,SAF3R,512,21.05,measured
+VGGT-Omega,Ours 25%,64,1.40,measured
+VGGT-Omega,Ours 25%,128,2.80,measured
+VGGT-Omega,Ours 25%,256,7.36,measured
+VGGT-Omega,Ours 25%,512,22.03,measured
+VGGT-Omega,Ours 10%,64,1.16,measured
+VGGT-Omega,Ours 10%,128,2.38,measured
+VGGT-Omega,Ours 10%,256,5.59,measured
+VGGT-Omega,Ours 10%,512,14.38,measured
+VGGT-Omega,Ours 5%,64,1.15,measured
+VGGT-Omega,Ours 5%,128,2.16,measured
+VGGT-Omega,Ours 5%,256,4.83,measured
+VGGT-Omega,Ours 5%,512,11.81,measured

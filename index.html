@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ================= TITLE: edit this one line ================= -->
+<script>window.PROJECT_NAME = "ASAP-3R"; window.PROJECT_SUBTITLE = "Towards Training-Free Extreme Sparsity in Geometric Foundation Models";</script>
+<!-- Every [data-name] / [data-subtitle] element and the tab title are filled from it. -->
+<title>ASAP-3R</title>
+<script>document.title = window.PROJECT_NAME + ": " + window.PROJECT_SUBTITLE;</script>
+<meta name="description" content="Training-free sparse attention that selects as few as 5% of attention keys. A drop-in for DA3 and VGGT-Ω, up to 7.0× faster than dense.">
+<meta property="og:description" content="Training-free. As few as 5% of attention keys. Drop-in for DA3 and VGGT-Ω. Up to 7.0× faster.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23111'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%233987e5'/%3E%3Crect x='10' y='3' width='3' height='3' fill='%232fb985'/%3E%3Crect x='6.5' y='6.5' width='3' height='3' fill='%232fb985'/%3E%3Crect x='3' y='10' width='3' height='3' fill='%232fb985'/%3E%3Crect x='10' y='10' width='3' height='3' fill='%233987e5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top" data-name></a>
+    <ul>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#topkeys">Top Keys</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#heads">Head Types</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1><span data-name></span>
+      <span class="sub" data-subtitle></span>
+    </h1>
+    <!-- TODO: add Ryan Lu personal website href -->
+    <p class="authors"><a>Ryan Lu</a><sup>1</sup>, <a href="https://infinity1096.github.io">Yuchen Zhang</a><sup>2</sup>, <a href="https://jedyang.com">Jianing Yang</a><sup>1</sup>, <a href="https://ri.cmu.edu/ri-faculty/wenshan-wang">Wenshan Wang</a><sup>2</sup>, <a href="https://web.eecs.umich.edu/~chaijy/">Joyce Chai</a><sup>1</sup>, <a href="https://theairlab.org/team/sebastian/">Sebastian Scherer</a><sup>2</sup></p>
+    <p class="authors affil"><sup>1</sup>University of Michigan &nbsp; <sup>2</sup>Carnegie Mellon University</p>
+    <div class="btns">
+      <span class="btn ghost" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Paper (coming soon)</span>
+      <span class="btn ghost" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Code (coming soon)</span>
+    </div>
+    <p class="tldr"><b>TL;DR:</b> <span data-name></span> is a training-free sparse attention that targets each query's top keys, setting a new Pareto front of speed and accuracy for 3D reconstruction.</p>
+
+    <!-- ===== Teaser: timer race. Drop in MP4s via assets/scenes.json → teaser.{dense,ours}_video ===== -->
+    <div class="race" id="race" aria-label="Latency race: dense DA3 versus ASAP-3R">
+      <div class="race-top">
+        <span class="title"><span class="race-bb">DA3</span> latency, dense vs. <span data-name></span></span>
+        <div class="seg" id="race-views" role="group" aria-label="Number of views"></div>
+        <div class="seg" id="race-tier" role="group" aria-label="Key budget">
+          <button data-v="Ours 25%">25%</button><button data-v="Ours 10%">10%</button><button data-v="Ours 5%" aria-pressed="true">5%</button>
+        </div>
+      </div>
+      <div class="race-grid">
+        <div class="lane dense">
+          <div class="lane-stage" id="lane-dense">
+            <img class="reveal" alt="Dense reconstruction">
+            <div class="done-badge">done</div>
+          </div>
+          <div class="lane-foot">
+            <div class="lane-row"><span class="lane-name"><span class="race-bb">DA3</span> · dense</span><span class="clock" id="clock-dense">0.0 s</span></div>
+          </div>
+        </div>
+        <div class="lane ours">
+          <div class="lane-stage" id="lane-ours">
+            <img class="reveal" alt="ASAP-3R reconstruction at a 5% key budget">
+            <div class="done-badge">done</div>
+          </div>
+          <div class="lane-foot">
+            <div class="lane-row"><span class="lane-name"><span class="race-bb">DA3</span> · <span data-name></span> <span class="lane-sub" id="ours-sub">5% keys</span></span><span class="clock" id="clock-ours">0.0 s</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="race-foot">
+        <span class="speed" id="race-speed">—</span>
+      </div>
+      <div class="strip" id="race-strip" role="group" aria-label="Teaser scene"></div>
+      <p class="race-cap" id="race-cap"></p>
+      <p class="pc-hint">Drag to orbit, scroll to zoom. Both panels move together. Double-click to reset.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="block band" id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p class="prose">Geometric foundation models predict cameras and dense geometry for hundreds of views, but the cost of their global attention grows quadratically with the number of views. In this work, we analyze global attention and find that attention patterns are query-specific for geometric foundation models: each query attends to its own few top keys, the keys with the highest attention weights for that query. Methods that choose keys by a fixed pattern, such as a grid, do not target each query's top keys. Our analysis reveals that the top keys are important, play different roles in each head, and are shared by similar queries. Guided by these findings, we propose <span data-name></span>, a training-free method that clusters similar queries and lets each query attend to the top keys of its cluster. On Depth Anything 3 (DA3) and VGGT-Ω, <span data-name></span> achieves state-of-the-art or competitive accuracy among prior training-free sparse methods when each query attends to 25%, 10% or 5% of the keys. At 5%, it gives up to a 7.0× speedup over dense attention at 512 views and 1.6× over the fastest prior training-free sparse method. Our findings on multi-view attention point to the potential of top-key selection for extreme sparsity and speedup.</p>
+  </div>
+</section>
+
+<section class="block" id="topkeys">
+  <div class="wrap">
+    <h2>Top Keys</h2>
+    <p class="prose">A query's <em>top keys</em> are the keys with its highest attention weights. At a 25% budget they hold 73 to 98% of the attention mass, while a fixed grid such as AVGGT keeps only 23 to 27%.</p>
+    <figure class="paper narrow mass">
+      <img src="img/fig_mass.webp" width="1400" height="838" loading="lazy" decoding="async" alt="Attention mass retained by AVGGT, SAF3R, ASAP-3R at 25/10/5% and the per-query oracle on four geometric foundation models.">
+      <figcaption><b>Sampling the keys with a fixed structure retains significantly less mass than oracle selection of each query's own top keys.</b></figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="block" id="method">
+  <div class="wrap">
+    <h2>Method</h2>
+    <p class="prose"><span data-name></span> approximates the top keys of each query. Each query attends to the top keys selected for its cluster plus a shared set of evenly spaced coverage keys, which estimate the rest of its attention.</p>
+    <figure class="paper wide">
+      <img src="img/fig_method.webp" width="2400" height="645" loading="lazy" decoding="async" alt="Method overview: queries are clustered; each cluster attends shared coverage keys (blue) plus its own selected top keys (green) under one softmax.">
+      <figcaption><b>Each query cluster attends to its own top keys plus a shared set of coverage keys.</b></figcaption>
+    </figure>
+      <ol class="points">
+      <li><b>Query clustering.</b> In every global attention layer of the frozen model, similar queries share most of their top keys, so <span data-name></span> groups the queries into clusters with <i>k</i>-means and finds the top keys once per cluster.</li>
+      <li><b>Top-key selection.</b> In each head, the cluster's centroid scores every key, and the cluster keeps the highest-scoring keys, selected individually anywhere across the views.</li>
+      <li><b>Weighted coverage keys.</b> Selection drops the tail, the rest of each query's keys, which still holds part of its attention mass. Each query also attends to a few evenly spaced coverage keys, and each one is weighted by the number β of tail keys it stands for (log β is added to its score), so together they estimate the tail. Each query attends to its cluster's top keys and the coverage keys in a single softmax, with the key budget split evenly between the two.</li>
+      </ol>
+  </div>
+</section>
+
+<section class="block" id="heads">
+  <div class="wrap">
+    <h2>Head Types</h2>
+    <p class="prose">The top keys play a different role in each head. Correspondence heads find the query's match in the other views, anchor heads attend to the reference view, and diffuse heads spread over all views.</p>
+    <figure class="paper">
+      <img src="img/fig_heads.webp" width="2073" height="745" loading="lazy" decoding="async" alt="Top-5% keys of one query in a correspondence, a diffuse and an anchor head of DA3, and the type of every global head.">
+      <figcaption><b>Different heads select different top keys for the same query.</b></figcaption>
+    </figure>
+    <figure class="topkeys-demo">
+      <div class="tk-ctrl"><label for="tk-budget">Key budget</label><input type="range" id="tk-budget" min="0" max="5" step="1" value="0"><output id="tk-bval">1%</output></div>
+      <div class="tk-grid" id="tk" aria-label="Interactive: hover a patch of the large photo to see its top-5% keys in DA3"></div>
+      <figcaption><b>Hover a patch to see its top keys in a DA3 correspondence head, which land on the same spot in the other views.</b></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="results">
+  <div class="wrap">
+    <h2>Results</h2>
+    <p class="prose">One tunable key budget balances speed and accuracy. <span data-name></span> stays competitive from 25% down to 5% of the keys on both models, and the chart below sweeps it from 40% down to 2%. At 5%, it stays close to dense accuracy and is up to 7.0× faster than dense attention at 512 views.</p>
+    <div class="tabs" id="res-tabs" role="tablist"></div>
+    <div class="controls" id="res-controls"></div>
+    <p class="scroll-hint">Swipe the table sideways to see all datasets →</p>
+    <div class="table-wrap"><table class="res" id="res-table"></table></div>
+    <p class="note res-cap" id="res-cap"></p>
+
+    <div class="fr-row">
+    <div>
+    <h3>Accuracy vs. speed</h3>
+    <div id="pane-frontier">
+      <div class="chart-card">
+        <div class="controls"><div class="seg" id="fr-panel" role="group" aria-label="Backbone and dataset"></div></div>
+        <div class="chart" id="frontier-chart" role="img" aria-label="Accuracy against speedup"></div>
+        <div class="legend" id="fr-legend"></div>
+      </div>
+      <p class="note" id="fr-takeaway"></p>
+    </div>
+    </div>
+    <div class="mem">
+      <h3>Peak memory · VGGT-Ω</h3>
+      <table class="res mem-table">
+        <thead><tr><th>Method</th><th>GB</th></tr></thead>
+        <tbody>
+          <tr class="dense"><td>Dense</td><td>48.2</td></tr>
+          <tr><td>FastVGGT</td><td>49.0</td></tr>
+          <tr><td>AVGGT</td><td>48.2</td></tr>
+          <tr><td>SAF3R</td><td>52.5</td></tr>
+          <tr class="ours"><td>ASAP-3R (25%)</td><td>48.2</td></tr>
+          <tr class="ours"><td>ASAP-3R (10%)</td><td>48.2</td></tr>
+          <tr class="ours"><td>ASAP-3R (5%)</td><td>48.2</td></tr>
+        </tbody>
+      </table>
+      <p class="note res-cap"><b>No extra memory over dense.</b> 512 views.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="block" id="bibtex">
+  <div class="wrap">
+    <h2>BibTeX</h2>
+<pre class="code"><button class="copy" data-copy="bib">Copy</button><code id="bib">@article{lu2026asap3r,
+  title   = {ASAP-3R: Towards Training-Free Extreme Sparsity in Geometric Foundation Models},
+  author  = {Lu, Ryan and Zhang, Yuchen and Yang, Jianing and Wang, Wenshan and Chai, Joyce and Scherer, Sebastian},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+</main>
+
+<footer>
+</footer>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+</body>
+</html>
